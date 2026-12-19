@@ -203,10 +203,10 @@ translation. See the design doc §8 for the full validation procedure.
 > or toward the WAN on the hub) ECMPs with that management default — traffic leaks
 > out `fxp0` and NAT never applies. In a live production environment you'd put
 > `fxp0` in its own management routing-instance, which isolates the management
-> default and lets a `0.0.0.0/0` be used normally for data traffic. In this lab we
-> instead use a specific route to `10.100.100.1/32` — a loopback on CSR1 that
-> simulates the internet — so it stays more-specific than the management default and
-> NAT works. See design doc §5.
+> default and lets a `0.0.0.0/0` be used normally for data traffic. The configs here
+> ship with the `0.0.0.0/0` active. If your device has the management default, use the
+> specific route to `10.100.100.1/32` instead — a loopback on CSR1 that simulates the
+> internet. It is in each config, commented out. See design doc §5.
 
 ---
 
